@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#fff1f6">
+
+    <title>A Birthday Surprise for You</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Decorative background -->
+    <div class="background-glow"></div>
+    <div id="floating-hearts" aria-hidden="true"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <!-- Music control -->
+    <button id="music-toggle"
+            class="music-control"
+            aria-label="Play background music"
+            aria-pressed="false">
+        ♫
+    </button>
+
+    <audio id="birthday-music" loop preload="none">
+        <source src="music/Maarika.mp3" type="audio/mpeg">
+    </audio>
+
+    <main class="experience">
+
+        <!-- SCENE 1: Opening invitation -->
+        <section class="scene active" id="welcome">
+
+            <div class="invitation-card">
+
+                <p class="eyebrow">A SPECIAL INVITATION</p>
+
+                <div class="envelope" aria-hidden="true">
+                    <div class="envelope-flap"></div>
+                    <div class="seal">♥</div>
+                </div>
+
+                <h1>Something special<br>awaits you.</h1>
+
+                <p class="subtitle">
+                    A little birthday surprise,
+                    created just for you.
+                </p>
+
+                <button class="primary-btn" data-next="celebration">
+                    Open Your Surprise <span>→</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- SCENE 2: Birthday celebration -->
+        <section class="scene" id="celebration" hidden>
+
+            <div class="content-card">
+
+                <p class="eyebrow">TODAY IS YOUR DAY</p>
+
+                <div class="birthday-icon" aria-hidden="true">🎂</div>
+
+                <h1>Happy Birthday</h1>
+
+                <h2 class="recipient-name">My Special Lady</h2>
+
+                <p class="subtitle">
+                    Today, I celebrate someone truly special.
+                    May this new chapter bring you happiness,
+                    beautiful memories and endless blessings.
+                </p>
+
+                <button class="primary-btn" data-next="gallery">
+                    Explore Your Memories →
+                </button>
+
+            </div>
+        </section>
+
+        <!-- SCENE 3: Photo gallery -->
+        <section class="scene" id="gallery" hidden>
+
+            <div class="content-card gallery-card">
+
+                <p class="eyebrow">A COLLECTION OF MOMENTS</p>
+
+                <h2>Beautiful Memories</h2>
+
+                <div class="gallery-frame">
+
+                    <img id="gallery-image"
+                         src="images/263b5ba9-4997-40bb-a5fe-f9462c73ab29.JPG"
+                         alt="Birthday memory 1">
+                    
+
+                    <button class="gallery-arrow previous"
+                            id="previous-photo"
+                            aria-label="Previous photograph">
+                        ‹
+                    </button>
+
+                    <button class="gallery-arrow next"
+                            id="next-photo"
+                            aria-label="Next photograph">
+                        ›
+                    </button>
+
+                </div>
+
+                <p id="photo-caption" class="photo-caption">
+                    A beautiful beginning
+                </p>
+
+                <div id="gallery-dots" class="gallery-dots"></div>
+
+                <p id="photo-counter" class="small-text">
+                    1 / 5
+                </p>
+
+                <button class="primary-btn" data-next="letter">
+                    Read Your Letter →
+                </button>
+
+            </div>
+        </section>
+
+        <!-- SCENE 4: Birthday letter -->
+        <section class="scene" id="letter" hidden>
+
+            <div class="content-card letter-card">
+
+                <p class="eyebrow">FROM MY HEART</p>
+
+                <h2>A Letter for You</h2>
+
+                <div class="letter-content">
+
+                    <p>Dear Mawunyo ♥,</p>
+
+                    <p>
+                        On this beautiful day, I want to celebrate
+                        the wonderful person you are. Your presence
+                        is special, and I hope you always remember
+                        how much you are appreciated by me.
+                    </p>
+
+                    <p>
+                        As you begin another year of your life,
+                        may your dreams grow bigger, your
+                        opportunities multiply, and your heart
+                        remain filled with peace and happiness.
+                    </p>
+
+                    <p>
+                        May God guide your steps, protect you,
+                        strengthen you and bless everything
+                        you set your heart to accomplish.
+                    </p>
+
+                    <p>
+                        Enjoy your day, smile a little more,
+                        and never forget how remarkable you are.
+                    </p>
+
+                    <p class="signature">
+                        With warm wishes,<br>
+                        Someone who appreciates you(Prince) ♥
+                    </p>
+
+                </div>
+
+                <button class="primary-btn" data-next="gift">
+                    Discover Your Gift →
+                </button>
+
+            </div>
+        </section>
+
+        <!-- SCENE 5: Hidden gift -->
+        <section class="scene" id="gift" hidden>
+
+            <div class="content-card">
+
+                <p class="eyebrow">ONE MORE SURPRISE</p>
+
+                <h2>A Gift for You</h2>
+
+                <p class="subtitle">
+                    Tap the gift box to reveal your secret message.
+                </p>
+
+                <button id="gift-box"
+                        class="gift-box"
+                        aria-label="Open the virtual gift">
+                    🎁
+                </button>
+
+                <div id="gift-message" hidden>
+
+                    <h3>Never forget...</h3>
+
+                    <p>
+                        You are precious, appreciated and capable
+                        of achieving wonderful things.
+                        May this new year of your life be
+                        your most beautiful one yet.
+                    </p>
+
+                    <button class="primary-btn" data-next="final">
+                        One Last Wish →
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SCENE 6: Final birthday wish -->
+        <section class="scene" id="final" hidden>
+
+            <div class="content-card">
+
+                <p class="eyebrow">A FINAL BIRTHDAY WISH</p>
+
+                <div class="birthday-icon">💗</div>
+
+                <h2>May Your Year Be Beautiful</h2>
+
+                <p class="subtitle">
+                    May this new chapter be filled with
+                    joy, peace, favour, success and love.
+                    Always have in mind that I really like you and I can't afford to lose you!
+                    Happy birthday once again!
+                </p>
+
+                <button class="primary-btn" id="replay">
+                    Replay the Surprise ↻
+                </button>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Experience progress -->
+    <nav class="progress-container" aria-label="Experience progress">
+        <div class="progress-track">
+            <div id="progress-bar"></div>
+        </div>
+        <p id="scene-counter">1 / 6</p>
+    </nav>
+
+</body>
+</html>
